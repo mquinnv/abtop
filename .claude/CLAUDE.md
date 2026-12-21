@@ -32,7 +32,7 @@ As of 2026-12, upstream main has replaced its root `CLAUDE.md` with a pointer to
 ```bash
 cargo build
 cargo test
-cargo clippy                   # lint; add no new warnings
+cargo clippy -- -D warnings    # as CI
 cargo run                      # TUI
 cargo run -- --once            # print one snapshot and exit
 cargo run -- --demo            # demo data; r, x, X, Enter off
@@ -62,7 +62,7 @@ transcript text can reach Claude's API through it.
 
 ## Gotchas
 
-- Every data source (`~/.claude/sessions`, `~/.claude/projects/*.jsonl`,
+- Every data source (`~/.claude/sessions`, `~/.claude/projects/*/*.jsonl`,
   `~/.codex/sessions`) is an undocumented internal format. Parse defensively.
 - Session files vanish when an agent exits: handle `NotFound` between scan
   and read.
