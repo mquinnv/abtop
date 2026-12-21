@@ -32,7 +32,7 @@ As of 2026-12, upstream main has replaced its root `CLAUDE.md` with a pointer to
 ```bash
 cargo build
 cargo test
-cargo clippy                   # lint; warnings exist on main today
+cargo clippy                   # lint; add no new warnings
 cargo run                      # TUI
 cargo run -- --once            # print one snapshot and exit
 cargo run -- --demo            # demo data; r, x, X, Enter off
@@ -54,8 +54,8 @@ cargo run -- --exit-on-jump    # quit after Enter jumps to a tmux pane
 ## Privacy
 
 abtop reads transcripts, prompts, tool inputs and memory files, which can
-hold secrets. Never show file contents: tool name plus first argument (file path)
-only. Prompt text appears only as the sanitized 28-char title fallback. Summary
+hold secrets. Never show file contents: tool name plus one short argument
+only. Summary
 titles come from a local `claude --print -` child (10s timeout, at most 3
 jobs, at most 2 attempts, cached in `<cache_dir>/abtop/summaries.json`), so
 transcript text can reach Claude's API through it.
